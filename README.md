@@ -1,50 +1,41 @@
 # VoiceLens
 
-> "A screen no one can see should never be a door no one can open."
+> The world went digital, but no one should be left standing outside it. Independence isn't about seeing the screen. It's about never having to say, “Can you help me with my phone?”
 
-VoiceLens is a voice-first helper that tells blind and low-vision phone users what is on their screen and what to do next.
+VoiceLens is a voice-first assistant concept for blind and low-vision smartphone users. It explains screenshots aloud and helps users work out the next step.
 
-ATLAS Hackathon 2026, Prompt to Product. Topic TC3: Accessible Everything. Solo entry.
+**ATLAS Hackathon 2026 · Prompt to Product · TC3: Accessible Everything**
 
-Live prototype: [(Vercel) link:]
-Pitch video: [FILL IN: video link]
-builder(me): [Arihanta Verma]
+## What it does
 
----
-
-## The problem
-
-One unlabeled button or one confusing error pop-up can stop a blind person from paying a bill or filling a form. Screen readers read out the names of items, but they do not always explain what the screen means or what to do next.
-
-## What VoiceLens does
-
-Send it a screenshot or photo and it answers out loud: what kind of screen it is, where the main buttons are, what an error means and how to fix it. Users can also ask follow-up questions by voice, like "Where is the pay button?"
-
-The app is built to be used without sight: one large start button, big high-contrast labeled controls, a typeface made for low vision, and spoken answers.
+- Voice welcome and microphone permission after the user activates Start.
+- Spoken guidance for choosing or sharing a screenshot.
+- Explicit consent before a screenshot is sent to the configured AI service.
+- Spoken screen descriptions and follow-up questions.
+- Large, high-contrast controls and screen-reader-friendly status updates.
+- Android PWA share-target support, subject to device/browser testing.
 
 ## Try it
 
-On Android in Chrome:
-
-1. Open the live link and tap anywhere once.
-2. Tap "Choose a photo or screenshot" and pick a phone screenshot. VoiceLens speaks the answer.
-3. Tap "Ask a question by voice" and ask about the screen.
-4. Optional: add the app to the home screen, take a screenshot, then Share it to VoiceLens.
+1. Deploy the project to Vercel.
+2. Add `LLM_API_KEY` in Vercel Project Settings → Environment Variables.
+3. Optionally set `LLM_BASE_URL` and `LLM_MODEL`. Defaults target Groq's OpenAI-compatible API and `qwen/qwen3.8-27b`.
+4. Redeploy after setting environment variables.
+5. Open the deployed site in a supported browser, activate Start, and allow microphone access.
+6. Choose a screenshot or, on a compatible installed Android PWA, share an image to VoiceLens.
 
 ## How it works
 
-The browser sends the image to a small Vercel serverless function. The function calls a vision AI model (default qwen/qwen3.8-27b through Groq) with clear instructions, and the answer is read aloud by the browser's built-in speech. The API key stays on the server. There is no database and no account.
+The browser prepares a selected image and sends it to `/api/describe` only after the user confirms. The Vercel function sends the image and question to the configured vision model. The browser reads the answer aloud using speech synthesis. The API key stays in the server environment; never put it in browser code or commit it to GitHub.
 
-## Built with AI, openly
+## Important limitations
 
-An AI assistant (Claude) helped plan the project and drafted the first version of the code. I chose the idea, tested, edited and deployed it. Details are in the submitted PDF.
+- This is screenshot-based assistance, not live access to other apps. It cannot see a changing screen, hear TalkBack, or tap controls in other apps.
+- Android share-target behavior varies by browser and device and must be tested on the actual phone.
+- Browser speech recognition is not supported consistently everywhere. Buttons remain available as a fallback.
+- AI can misread screens. Verify important information and make consequential choices yourself.
+- Hosting and AI providers may have usage limits or charges. Check the current provider terms and usage before deploying; free usage is not guaranteed indefinitely.
 
-## Limitations
+## AI development disclosure
 
-- Works on screenshots and photos, not the live screen.
-- The AI can make mistakes, so important actions should be double-checked.
-- Voice questions need Chrome. The free AI plan has daily limits.
-   
-
-  " The world went digital, but no one should be left standing outside it.....
-Independence isn't about seeing the screen. It's about never having to say, 'Can you help me with my phone?"
+Update this section to accurately describe the tools and assistance used during your actual development and testing.
