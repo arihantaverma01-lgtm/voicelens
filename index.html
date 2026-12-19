@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoiceLens</title>
+<meta name="description" content="Voice-first helper that explains what is on a phone screen and what to do next.">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b2a;--ink:#fff7e0;--accent:#ffc233;--accent-ink:#0d1b2a;--panel:#16293d;--line:#7ee0d3}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.25rem;line-height:1.5}
+body{padding:env(safe-area-inset-top) 1rem env(safe-area-inset-bottom)}
+h1{font-size:2rem;margin:1.2rem 0 .5rem}
+button{font:inherit;font-weight:700;width:100%;min-height:5.5rem;margin:.6rem 0;border-radius:1rem;border:3px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-size:1.5rem;padding:1rem}
+button.big{min-height:55vh;font-size:2rem}
+button.secondary{background:var(--panel);color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button[disabled]{opacity:.6}
+#start{position:fixed;inset:0;margin:0;border-radius:0;border:0;font-size:2rem;z-index:5}
+#status{background:var(--panel);border-left:6px solid var(--line);padding:1rem;border-radius:.5rem;min-height:7rem;white-space:pre-wrap}
+.note{font-size:1rem;opacity:.85}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .1s}button:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+<button id="start">Tap anywhere to start VoiceLens</button>
+<main id="app" hidden>
+  <h1 id="title">VoiceLens</h1>
+  <p id="status" aria-live="off">Starting.</p>
+  <div id="actions"></div>
+  <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="pick" type="file" accept="image/*" hidden>
+  <p class="note">Descriptions come from an AI model and can be wrong. Check important actions such as payments before confirming.</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
