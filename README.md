@@ -4,7 +4,7 @@
 
 **A voice that explains the screen.**
 
-VoiceLens helps blind and low-vision phone users understand what is on their screen and what to do next. Send it a screenshot, and it answers out loud.
+VoiceLens helps blind and low-vision phone users understand what is on their screen and what to do next. Send it a an image/screenshot of text or products or poster website screenshot ect , and it answers out loud and guide .
 
 **Live demo: https://voicelens-self.vercel.app/**
 
@@ -33,6 +33,4 @@ The browser sends the screenshot to a small Vercel function, only after the user
 
 ## Built with AI, openly
 
-Claude helped plan the project and draft the first code. ChatGPT was used for many later edits. The idea, decisions, testing and deployment were done by the author. Details are in the PDF.
-
-Every unlabeled button is a small closed door. VoiceLens is our first try at opening it.
+Claude helped plan the project a little  and draft the first code. ChatGPT was used for many later edits. And finnally The idea, decisions, testing and deployment were done by the builder(me)(arihanta). Details are in the PDF.
